@@ -7,7 +7,7 @@ from selenium.webdriver.support import expected_conditions as EC
 
 class OrderPage(BasePage):
     def __init__(self, driver):
-        self.driver = driver
+        super().__init__(driver)
 
     @allure.step('Ввод имени')
     def input_first_name(self, first_name: str):
@@ -76,7 +76,7 @@ class OrderPage(BasePage):
         self.input_last_name(data_set['last_name'])
         self.input_address(data_set['address'])
         self.choose_subway(data_set['subway_name'])
-        self.input_telephone_number(data_set['telepthone_number'])
+        self.input_telephone_number(data_set['ttelephone_number'])
 
     @allure.step('Заполнить данные на этапе "Про аренду"')
     def fill_rent_data(self, data_set: dict):
